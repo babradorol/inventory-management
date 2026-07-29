@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | SRIMS</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header>
+
+    <h2>SRIMS</h2>
+
+    <nav>
+
+        <a href="supplier.html">Dashboard</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Logout</a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+<section>
+
+<h2>My Profile</h2>
+
+<input
+type="text"
+id="name"
+placeholder="Full Name">
+
+<input
+type="email"
+id="email"
+placeholder="Email">
+
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number">
+
+<input
+type="text"
+id="role"
+value="Supplier"
+readonly>
+
+<br>
+
+<button onclick="updateProfile()">
+
+Update Profile
+
+</button>
+
+</section>
+
+</div>
+
+<script src="js/profile.js"></script>
+
+</body>
+</html>

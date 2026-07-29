@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Reports</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+<body>
+
+<header>
+
+<h2>SRIMS</h2>
+
+<nav>
+
+<a href="admin.html">Dashboard</a>
+<a href="users.html">Users</a>
+<a href="system_reports.html">Reports</a>
+<a href="settings.html">Settings</a>
+<a href="login.html">Logout</a>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<h2>System Reports</h2>
+
+<table>
+
+<tr>
+<th>Report</th>
+<th>Total</th>
+</tr>
+
+<tr>
+<td>Suppliers</td>
+<td id="suppliers">0</td>
+</tr>
+
+<tr>
+<td>Retailers</td>
+<td id="retailers">0</td>
+</tr>
+
+<tr>
+<td>Products</td>
+<td id="products">0</td>
+</tr>
+
+<tr>
+<td>Orders</td>
+<td id="orders">0</td>
+</tr>
+
+<tr>
+<td>Sales</td>
+<td id="sales">$0</td>
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="printReport()">
+
+Print Report
+
+</button>
+
+</div>
+
+<script src="js/system_reports.js"></script>
+
+</body>
+</html>

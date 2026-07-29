@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retailer Profile</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+<body>
+
+<header>
+
+<h2>SRIMS</h2>
+
+<nav>
+
+<a href="retailer.html">Dashboard</a>
+<a href="retailer_inventory.html">Inventory</a>
+<a href="retailer_orders.html">Orders</a>
+<a href="retailer_notifications.html">Notifications</a>
+<a href="retailer_profile.html">Profile</a>
+<a href="login.html">Logout</a>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<section>
+
+<h2>My Profile</h2>
+
+<input
+type="text"
+id="name"
+placeholder="Full Name">
+
+<input
+type="email"
+id="email"
+placeholder="Email">
+
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number">
+
+<input
+type="text"
+value="Retailer"
+readonly>
+
+<br>
+
+<button onclick="updateProfile()">
+
+Update Profile
+
+</button>
+
+</section>
+
+</div>
+
+<script src="js/retailer_profile.js"></script>
+
+</body>
+</html>

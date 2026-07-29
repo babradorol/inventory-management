@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retailer Orders</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+<body>
+
+<header>
+
+<h2>SRIMS</h2>
+
+<nav>
+
+<a href="retailer.html">Dashboard</a>
+<a href="retailer_inventory.html">Inventory</a>
+<a href="retailer_orders.html">Orders</a>
+<a href="retailer_notifications.html">Notifications</a>
+<a href="retailer_profile.html">Profile</a>
+<a href="login.html">Logout</a>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<section>
+
+<h2>Supplier Products</h2>
+
+<input
+type="text"
+id="search"
+placeholder="Search Product"
+onkeyup="searchProduct()">
+
+<br><br>
+
+<table id="productTable">
+
+<thead>
+
+<tr>
+
+<th>Supplier</th>
+<th>Product</th>
+<th>Category</th>
+<th>Price</th>
+<th>Available</th>
+<th>Quantity</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>ABC Suppliers</td>
+<td>Rice</td>
+<td>Food</td>
+<td>200</td>
+<td>100</td>
+
+<td>
+
+<input
+type="number"
+value="1"
+min="1">
+
+</td>
+
+<td>
+
+<button onclick="placeOrder()">
+
+Order
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Best Electronics</td>
+<td>Television</td>
+<td>Electronics</td>
+<td>30000</td>
+<td>20</td>
+
+<td>
+
+<input
+type="number"
+value="1"
+min="1">
+
+</td>
+
+<td>
+
+<button onclick="placeOrder()">
+
+Order
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script src="js/retailer_orders.js"></script>
+
+</body>
+</html>

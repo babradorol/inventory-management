@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | SRIMS</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header>
+
+    <h2>SRIMS</h2>
+
+    <nav>
+
+        <a href="supplier.html">Dashboard</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Logout</a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <section>
+
+        <h2>Add Product</h2>
+
+        <input
+            type="text"
+            id="product"
+            placeholder="Product Name">
+
+        <select id="category">
+
+            <option value="">Select Category</option>
+
+            <option>Food</option>
+
+            <option>Electronics</option>
+
+            <option>Furniture</option>
+
+            <option>Clothing</option>
+
+            <option>Stationery</option>
+
+        </select>
+
+        <input
+            type="number"
+            id="price"
+            placeholder="Price">
+
+        <input
+            type="number"
+            id="quantity"
+            placeholder="Quantity">
+
+        <button onclick="addProduct()">
+
+            Add Product
+
+        </button>
+
+    </section>
+
+    <section>
+
+        <h2>Inventory</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search Product"
+            onkeyup="searchProduct()">
+
+        <br><br>
+
+        <table id="productTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+<footer>
+
+    <p>&copy; 2026 SRIMS</p>
+
+</footer>
+
+<script src="js/inventory.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | SRIMS</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header>
+
+    <h2>SRIMS</h2>
+
+    <nav>
+
+        <a href="supplier.html">Dashboard</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Logout</a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+<section>
+
+<h2>Orders</h2>
+
+<input
+type="text"
+id="search"
+placeholder="Search Retailer"
+onkeyup="searchOrder()">
+
+<br><br>
+
+<table id="orderTable">
+
+<thead>
+
+<tr>
+
+<th>Retailer</th>
+<th>Product</th>
+<th>Quantity</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>ABC Retail</td>
+<td>Rice</td>
+<td>10</td>
+<td>Pending</td>
+
+<td>
+
+<button onclick="approveOrder(this)">
+Approve
+</button>
+
+<button onclick="rejectOrder(this)">
+Reject
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>&copy; 2026 SRIMS</p>
+
+</footer>
+
+<script src="js/orders.js"></script>
+
+</body>
+</html>

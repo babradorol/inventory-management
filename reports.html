@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | SRIMS</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header>
+
+    <h2>SRIMS</h2>
+
+    <nav>
+
+        <a href="supplier.html">Dashboard</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Logout</a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+<section>
+
+<h2>Supplier Reports</h2>
+
+<table>
+
+<tr>
+<th>Report</th>
+<th>Total</th>
+</tr>
+
+<tr>
+<td>Total Products</td>
+<td id="products">0</td>
+</tr>
+
+<tr>
+<td>Pending Orders</td>
+<td id="orders">0</td>
+</tr>
+
+<tr>
+<td>Low Stock</td>
+<td id="stock">0</td>
+</tr>
+
+<tr>
+<td>Total Sales</td>
+<td id="sales">$0</td>
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="printReport()">
+
+Print Report
+
+</button>
+
+</section>
+
+</div>
+
+<script src="js/reports.js"></script>
+
+</body>
+</html>

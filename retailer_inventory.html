@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retailer Inventory</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+<body>
+
+<header>
+
+<h2>SRIMS</h2>
+
+<nav>
+
+<a href="retailer.html">Dashboard</a>
+<a href="retailer_inventory.html">Inventory</a>
+<a href="retailer_orders.html">Orders</a>
+<a href="retailer_notifications.html">Notifications</a>
+<a href="retailer_profile.html">Profile</a>
+<a href="login.html">Logout</a>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<section>
+
+<h2>My Inventory</h2>
+
+<input
+type="text"
+id="search"
+placeholder="Search Product"
+onkeyup="searchProduct()">
+
+<br><br>
+
+<table id="inventoryTable">
+
+<thead>
+
+<tr>
+
+<th>Product</th>
+<th>Category</th>
+<th>Price</th>
+<th>Quantity</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Rice</td>
+<td>Food</td>
+<td>200</td>
+<td>20</td>
+
+</tr>
+
+<tr>
+
+<td>Sugar</td>
+<td>Food</td>
+<td>180</td>
+<td>15</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script src="js/retailer_inventory.js"></script>
+
+</body>
+</html>

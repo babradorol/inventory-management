@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Users</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+<body>
+
+<header>
+
+<h2>SRIMS</h2>
+
+<nav>
+
+<a href="admin.html">Dashboard</a>
+<a href="users.html">Users</a>
+<a href="system_reports.html">Reports</a>
+<a href="settings.html">Settings</a>
+<a href="login.html">Logout</a>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<h2>Users</h2>
+
+<input
+type="text"
+id="search"
+placeholder="Search User"
+onkeyup="searchUser()">
+
+<br><br>
+
+<table id="userTable">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Email</th>
+<th>Role</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>John Supplier</td>
+<td>supplier@email.com</td>
+<td>Supplier</td>
+<td>Active</td>
+
+</tr>
+
+<tr>
+
+<td>Jane Retailer</td>
+<td>retailer@email.com</td>
+<td>Retailer</td>
+<td>Active</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="js/users.js"></script>
+
+</body>
+</html>

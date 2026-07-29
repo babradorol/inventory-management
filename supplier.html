@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header>
+
+    <h2>SRIMS</h2>
+
+    <nav>
+        <a href="supplier.html">Dashboard</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Logout</a>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <h1>Welcome, Supplier</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <h2 id="totalProducts">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Orders</h3>
+            <h2 id="pendingOrders">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Low Stock</h3>
+            <h2 id="lowStock">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <h2 id="totalSales">0</h2>
+        </div>
+
+    </div>
+
+    <section>
+
+        <h2>Recent Notifications</h2>
+
+        <ul id="notificationList">
+
+            <li>No new notifications.</li>
+
+        </ul>
+
+    </section>
+
+</div>
+
+<script src="js/supplier.js"></script>
+
+</body>
+</html>
