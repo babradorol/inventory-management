@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orders | SRIMS</title>
+    <title>Supplier Orders | SRIMS</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
@@ -31,13 +31,12 @@
 
 <section>
 
-<h2>Orders</h2>
+<h2>Customer Orders</h2>
 
 <input
 type="text"
 id="search"
-placeholder="Search Retailer"
-onkeyup="searchOrder()">
+placeholder="Search Retailer">
 
 <br><br>
 
@@ -50,6 +49,7 @@ onkeyup="searchOrder()">
 <th>Retailer</th>
 <th>Product</th>
 <th>Quantity</th>
+<th>Price</th>
 <th>Status</th>
 <th>Action</th>
 
@@ -58,27 +58,6 @@ onkeyup="searchOrder()">
 </thead>
 
 <tbody>
-
-<tr>
-
-<td>ABC Retail</td>
-<td>Rice</td>
-<td>10</td>
-<td>Pending</td>
-
-<td>
-
-<button onclick="approveOrder(this)">
-Approve
-</button>
-
-<button onclick="rejectOrder(this)">
-Reject
-</button>
-
-</td>
-
-</tr>
 
 </tbody>
 
@@ -94,7 +73,7 @@ Reject
 
 </footer>
 
-<script src="js/orders.js"></script>
+<script type="module" src="js/orders.js"></script>
 
 </body>
 </html>

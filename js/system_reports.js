@@ -1,15 +1,109 @@
-document.getElementById("suppliers").textContent=5;
+import { auth, database } from "./firebase.js";
 
-document.getElementById("retailers").textContent=12;
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-document.getElementById("products").textContent=85;
+import {
+    ref,
+    get
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-document.getElementById("orders").textContent=30;
+onAuthStateChanged(auth, async (user) => {
 
-document.getElementById("sales").textContent="$25,000";
+    if (!user) {
 
-function printReport(){
+        window.location.href = "login.html";
+        return;
 
-window.print();
+    }
+
+    const uid = user.uid;
+
+    loadReports(uid);
+
+});
+
+async function loadReports(uid) {
+
+    // TOTAL PRODUCTS
+    let totalProducts = 0;
+    let lowStock = 0;
+
+    const productsSnapshot = await get(
+        ref(database, "supplierProducts/" + uid)
+    );
+
+    if (productsSnapshot.exists()) {
+
+        productsSnapshot.forEach(product => {
+
+            totalProducts++;
+
+            const data = product.val();
+
+            if (Number(data.quantity) < 10) {
+
+                lowStock++;
+
+            }
+
+        });
+
+    }
+
+    document.getElementById("totalProducts").textContent = totalProducts;
+    document.getElementById("lowStock").textContent = lowStock;
+
+    // ORDERS
+
+    let totalOrders = 0;
+    let approvedOrders = 0;
+    let pendingOrders = 0;
+    let rejectedOrders = 0;
+
+    const ordersSnapshot = await get(
+        ref(database, "orders")
+    );
+
+    if (ordersSnapshot.exists()) {
+
+        ordersSnapshot.forEach(order => {
+
+            const data = order.val();
+
+            if (data.supplierId === uid) {
+
+                totalOrders++;
+
+                if (data.status === "Approved") {
+
+                    approvedOrders++;
+
+                }
+
+                else if (data.status === "Pending") {
+
+                    pendingOrders++;
+
+                }
+
+                else if (data.status === "Rejected") {
+
+                    rejectedOrders++;
+
+                }
+
+            }
+
+        });
+
+    }
+
+    document.getElementById("totalOrders").textContent = totalOrders;
+
+    document.getElementById("approvedOrders").textContent = approvedOrders;
+
+    document.getElementById("pendingOrders").textContent = pendingOrders;
+
+    document.getElementById("rejectedOrders").textContent = rejectedOrders;
 
 }

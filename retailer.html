@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retailer Dashboard</title>
+    <title>Retailer Dashboard | SRIMS</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
@@ -11,7 +11,7 @@
 
 <header>
 
-    <h2>SRIMS</h2>
+    <h2>SRIMS - Retailer</h2>
 
     <nav>
 
@@ -19,6 +19,7 @@
         <a href="retailer_inventory.html">Inventory</a>
         <a href="retailer_orders.html">Orders</a>
         <a href="retailer_notifications.html">Notifications</a>
+        <a href="reports.html">Reports</a>
         <a href="retailer_profile.html">Profile</a>
         <a href="login.html">Logout</a>
 
@@ -28,59 +29,79 @@
 
 <div class="container">
 
-<h1>Welcome, Retailer</h1>
+    <h1>Welcome, Retailer</h1>
 
-<div class="cards">
+    <div class="cards">
 
-<div class="card">
+        <div class="card">
+            <h3>Total Products</h3>
+            <h2 id="inventoryCount">0</h2>
+        </div>
 
-<h3>Inventory</h3>
+        <div class="card">
+            <h3>Pending Orders</h3>
+            <h2 id="pendingOrders">0</h2>
+        </div>
 
-<h2 id="inventory">0</h2>
+        <div class="card">
+            <h3>Approved Orders</h3>
+            <h2 id="approvedOrders">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Suppliers</h3>
+            <h2 id="supplierCount">0</h2>
+        </div>
+
+    </div>
+
+    <section>
+
+        <h2>Quick Actions</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Browse Products</h3>
+                <p>View products from all suppliers.</p>
+                <a href="retailer_inventory.html">
+                    <button>Open Inventory</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>My Orders</h3>
+                <p>Track all your orders.</p>
+                <a href="retailer_orders.html">
+                    <button>View Orders</button>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Recent Notifications</h2>
+
+        <ul id="notificationList">
+
+            <li>No new notifications.</li>
+
+        </ul>
+
+    </section>
 
 </div>
 
-<div class="card">
+<footer>
 
-<h3>Orders</h3>
+    <p>&copy; 2026 SRIMS - Supplier Retailer Inventory Management System</p>
 
-<h2 id="orders">0</h2>
+</footer>
 
-</div>
-
-<div class="card">
-
-<h3>Low Stock</h3>
-
-<h2 id="stock">0</h2>
-
-</div>
-
-<div class="card">
-
-<h3>Suppliers</h3>
-
-<h2 id="suppliers">0</h2>
-
-</div>
-
-</div>
-
-<section>
-
-<h2>Recent Notifications</h2>
-
-<ul id="notificationList">
-
-<li>No notifications.</li>
-
-</ul>
-
-</section>
-
-</div>
-
-<script src="js/retailer.js"></script>
+<script type="module" src="js/retailer.js"></script>
 
 </body>
 </html>

@@ -1,122 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory | SRIMS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory | SRIMS</title>
 
-    <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
 <header>
 
-    <h2>SRIMS</h2>
+<h2>SRIMS</h2>
 
-    <nav>
-
-        <a href="supplier.html">Dashboard</a>
-        <a href="inventory.html">Inventory</a>
-        <a href="orders.html">Orders</a>
-        <a href="notifications.html">Notifications</a>
-        <a href="reports.html">Reports</a>
-        <a href="profile.html">Profile</a>
-        <a href="login.html">Logout</a>
-
-    </nav>
+<nav>
+<a href="supplier.html">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="orders.html">Orders</a>
+<a href="notifications.html">Notifications</a>
+<a href="reports.html">Reports</a>
+<a href="profile.html">Profile</a>
+<a href="login.html">Logout</a>
+</nav>
 
 </header>
 
 <div class="container">
 
-    <section>
+<section>
 
-        <h2>Add Product</h2>
+<h2>Add Product</h2>
 
-        <input
-            type="text"
-            id="product"
-            placeholder="Product Name">
+<form id="productForm">
 
-        <select id="category">
+<input
+type="text"
+id="product"
+placeholder="Product Name"
+required>
 
-            <option value="">Select Category</option>
+<select
+id="category"
+required>
 
-            <option>Food</option>
+<option value="">Category</option>
+<option>Food</option>
+<option>Electronics</option>
+<option>Furniture</option>
+<option>Clothing</option>
+<option>Stationery</option>
 
-            <option>Electronics</option>
+</select>
 
-            <option>Furniture</option>
+<input
+type="number"
+id="price"
+placeholder="Price"
+required>
 
-            <option>Clothing</option>
+<input
+type="number"
+id="quantity"
+placeholder="Quantity"
+required>
 
-            <option>Stationery</option>
+<button type="submit">
 
-        </select>
+Add Product
 
-        <input
-            type="number"
-            id="price"
-            placeholder="Price">
+</button>
 
-        <input
-            type="number"
-            id="quantity"
-            placeholder="Quantity">
+</form>
 
-        <button onclick="addProduct()">
+</section>
 
-            Add Product
+<section>
 
-        </button>
+<h2>My Products</h2>
 
-    </section>
+<table id="productTable">
 
-    <section>
+<thead>
 
-        <h2>Inventory</h2>
+<tr>
 
-        <input
-            type="text"
-            id="search"
-            placeholder="Search Product"
-            onkeyup="searchProduct()">
+<th>Product</th>
+<th>Category</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Delete</th>
 
-        <br><br>
+</tr>
 
-        <table id="productTable">
+</thead>
 
-            <thead>
+<tbody></tbody>
 
-                <tr>
+</table>
 
-                    <th>Product</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Action</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-            </tbody>
-
-        </table>
-
-    </section>
+</section>
 
 </div>
 
-<footer>
-
-    <p>&copy; 2026 SRIMS</p>
-
-</footer>
-
-<script src="js/inventory.js"></script>
+<script type="module" src="js/inventory.js"></script>
 
 </body>
 </html>

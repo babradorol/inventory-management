@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Retailer Inventory</title>
+<title>Retailer Inventory | SRIMS</title>
 
 <link rel="stylesheet" href="css/dashboard.css">
 
@@ -12,7 +12,7 @@
 
 <header>
 
-<h2>SRIMS</h2>
+<h2>SRIMS - Retailer</h2>
 
 <nav>
 
@@ -31,13 +31,12 @@
 
 <section>
 
-<h2>My Inventory</h2>
+<h2>Available Products</h2>
 
 <input
 type="text"
 id="search"
-placeholder="Search Product"
-onkeyup="searchProduct()">
+placeholder="Search Product">
 
 <br><br>
 
@@ -50,31 +49,16 @@ onkeyup="searchProduct()">
 <th>Product</th>
 <th>Category</th>
 <th>Price</th>
-<th>Quantity</th>
+<th>Available Qty</th>
+<th>Supplier</th>
+<th>Order Qty</th>
+<th>Action</th>
 
 </tr>
 
 </thead>
 
 <tbody>
-
-<tr>
-
-<td>Rice</td>
-<td>Food</td>
-<td>200</td>
-<td>20</td>
-
-</tr>
-
-<tr>
-
-<td>Sugar</td>
-<td>Food</td>
-<td>180</td>
-<td>15</td>
-
-</tr>
 
 </tbody>
 
@@ -84,7 +68,13 @@ onkeyup="searchProduct()">
 
 </div>
 
-<script src="js/retailer_inventory.js"></script>
+<footer>
+
+<p>&copy; 2026 SRIMS</p>
+
+</footer>
+
+<script type="module" src="js/retailer_inventory.js"></script>
 
 </body>
 </html>

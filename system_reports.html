@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>System Reports</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | SRIMS</title>
 
-<link rel="stylesheet" href="css/dashboard.css">
-
+    <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
@@ -16,10 +15,12 @@
 
 <nav>
 
-<a href="admin.html">Dashboard</a>
-<a href="users.html">Users</a>
-<a href="system_reports.html">Reports</a>
-<a href="settings.html">Settings</a>
+<a href="supplier.html">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="orders.html">Orders</a>
+<a href="notifications.html">Notifications</a>
+<a href="reports.html">Reports</a>
+<a href="profile.html">Profile</a>
 <a href="login.html">Logout</a>
 
 </nav>
@@ -28,53 +29,45 @@
 
 <div class="container">
 
-<h2>System Reports</h2>
+<h1>Reports</h1>
 
-<table>
+<div class="cards">
 
-<tr>
-<th>Report</th>
-<th>Total</th>
-</tr>
+<div class="card">
+<h3>Total Products</h3>
+<h2 id="totalProducts">0</h2>
+</div>
 
-<tr>
-<td>Suppliers</td>
-<td id="suppliers">0</td>
-</tr>
+<div class="card">
+<h3>Total Orders</h3>
+<h2 id="totalOrders">0</h2>
+</div>
 
-<tr>
-<td>Retailers</td>
-<td id="retailers">0</td>
-</tr>
+<div class="card">
+<h3>Approved Orders</h3>
+<h2 id="approvedOrders">0</h2>
+</div>
 
-<tr>
-<td>Products</td>
-<td id="products">0</td>
-</tr>
+<div class="card">
+<h3>Pending Orders</h3>
+<h2 id="pendingOrders">0</h2>
+</div>
 
-<tr>
-<td>Orders</td>
-<td id="orders">0</td>
-</tr>
+<div class="card">
+<h3>Rejected Orders</h3>
+<h2 id="rejectedOrders">0</h2>
+</div>
 
-<tr>
-<td>Sales</td>
-<td id="sales">$0</td>
-</tr>
-
-</table>
-
-<br>
-
-<button onclick="printReport()">
-
-Print Report
-
-</button>
+<div class="card">
+<h3>Low Stock Products</h3>
+<h2 id="lowStock">0</h2>
+</div>
 
 </div>
 
-<script src="js/system_reports.js"></script>
+</div>
+
+<script type="module" src="js/reports.js"></script>
 
 </body>
 </html>

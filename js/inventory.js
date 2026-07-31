@@ -1,78 +1,161 @@
-// Add Product
-function addProduct() {
+import { auth, database } from "./firebase.js";
 
-    let product = document.getElementById("product").value;
-    let category = document.getElementById("category").value;
-    let price = document.getElementById("price").value;
-    let quantity = document.getElementById("quantity").value;
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    if(product=="" || category=="" || price=="" || quantity==""){
+import {
+    ref,
+    push,
+    set,
+    onValue,
+    remove,
+    get
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-        alert("Please fill all fields.");
+const form = document.getElementById("productForm");
+const table = document.querySelector("#productTable tbody");
+
+let currentUser = null;
+
+onAuthStateChanged(auth, (user) => {
+
+    if (!user) {
+
+        window.location.href = "login.html";
         return;
 
     }
 
-    let table = document.querySelector("#productTable tbody");
+    currentUser = user;
 
-    let row = table.insertRow();
+    loadProducts();
 
-    row.innerHTML = `
-        <td>${product}</td>
-        <td>${category}</td>
-        <td>${price}</td>
-        <td>${quantity}</td>
-        <td>
-            <button onclick="editProduct(this)">Edit</button>
-            <button onclick="deleteProduct(this)">Delete</button>
-        </td>
-    `;
+});
 
-    document.getElementById("product").value = "";
-    document.getElementById("category").selectedIndex = 0;
-    document.getElementById("price").value = "";
-    document.getElementById("quantity").value = "";
-}
+form.addEventListener("submit", async (e) => {
 
-// Search Product
-function searchProduct(){
+    e.preventDefault();
 
-    let input = document.getElementById("search").value.toUpperCase();
+    const product = document.getElementById("product").value.trim();
+    const category = document.getElementById("category").value;
+    const price = document.getElementById("price").value;
+    const quantity = document.getElementById("quantity").value;
 
-    let rows = document.querySelectorAll("#productTable tbody tr");
+    if (!product || !category || !price || !quantity) {
 
-    rows.forEach(row=>{
-
-        let product = row.cells[0].textContent.toUpperCase();
-
-        row.style.display =
-            product.includes(input) ? "" : "none";
-
-    });
-
-}
-
-// Delete Product
-function deleteProduct(button){
-
-    if(confirm("Delete this product?")){
-
-        button.parentElement.parentElement.remove();
+        alert("Fill all fields.");
+        return;
 
     }
 
-}
+    try {
 
-// Edit Product
-function editProduct(button){
+        // Get supplier information
+        const userSnapshot = await get(ref(database, "users/" + currentUser.uid));
 
-    let row = button.parentElement.parentElement;
+        if (!userSnapshot.exists()) {
 
-    document.getElementById("product").value = row.cells[0].textContent;
-    document.getElementById("category").value = row.cells[1].textContent;
-    document.getElementById("price").value = row.cells[2].textContent;
-    document.getElementById("quantity").value = row.cells[3].textContent;
+            alert("Supplier information not found.");
+            return;
 
-    row.remove();
+        }
+
+        const supplier = userSnapshot.val();
+
+        const productRef = push(
+            ref(database, "supplierProducts/" + currentUser.uid)
+        );
+
+        await set(productRef, {
+
+            product,
+            category,
+            price,
+            quantity,
+            supplierId: currentUser.uid,
+            supplierName: supplier.fullname
+
+        });
+
+        alert("Product Added Successfully");
+
+        form.reset();
+
+    }
+
+    catch(error){
+
+        alert(error.message);
+
+    }
+
+});
+
+function loadProducts() {
+
+    const productsRef = ref(
+        database,
+        "supplierProducts/" + currentUser.uid
+    );
+
+    onValue(productsRef, (snapshot) => {
+
+        table.innerHTML = "";
+
+        snapshot.forEach((child) => {
+
+            const data = child.val();
+
+            table.innerHTML += `
+
+            <tr>
+
+            <td>${data.product}</td>
+
+            <td>${data.category}</td>
+
+            <td>${data.price}</td>
+
+            <td>${data.quantity}</td>
+
+            <td>
+
+            <button class="delete"
+            data-id="${child.key}">
+
+            Delete
+
+            </button>
+
+            </td>
+
+            </tr>
+
+            `;
+
+        });
+
+        document.querySelectorAll(".delete").forEach(btn => {
+
+            btn.onclick = () => {
+
+                if(confirm("Delete Product?")){
+
+                    remove(
+                        ref(
+                            database,
+                            "supplierProducts/" +
+                            currentUser.uid +
+                            "/" +
+                            btn.dataset.id
+                        )
+                    );
+
+                }
+
+            };
+
+        });
+
+    });
 
 }

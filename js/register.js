@@ -1,21 +1,70 @@
-document.getElementById("registerForm").onsubmit=(e)=>{
+import { auth, database } from "./firebase.js";
 
-e.preventDefault();
+import {
+    createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-const password=document.getElementById("password").value;
+import {
+    ref,
+    set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-const confirm=document.getElementById("confirmPassword").value;
+document.getElementById("registerForm").onsubmit = function(e){
 
-if(password!==confirm){
+    e.preventDefault();
 
-alert("Passwords do not match");
+    const fullname = document.getElementById("fullname").value.trim();
 
-return;
+    const email = document.getElementById("email").value.trim();
 
-}
+    const phone = document.getElementById("phone").value.trim();
 
-alert("Registration Successful");
+    const role = document.getElementById("role").value;
 
-window.location.href="login.html";
+    const password = document.getElementById("password").value;
 
-}
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if(password !== confirm){
+
+        alert("Passwords do not match.");
+
+        return;
+
+    }
+
+    createUserWithEmailAndPassword(auth,email,password)
+
+    .then((userCredential)=>{
+
+        const user = userCredential.user;
+
+        set(ref(database,"users/"+user.uid),{
+
+            fullname: fullname,
+
+            email: email,
+
+            phone: phone,
+
+            role: role
+
+        })
+
+        .then(()=>{
+
+            alert("Registration Successful!");
+
+            window.location.href="login.html";
+
+        });
+
+    })
+
+    .catch((error)=>{
+
+        alert(error.message);
+
+    });
+
+};

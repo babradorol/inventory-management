@@ -1,38 +1,61 @@
-// Clear Notifications
-function clearNotifications() {
+import { auth, database } from "./firebase.js";
 
-    const list = document.getElementById("notificationList");
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    list.innerHTML = "<li>No notifications available.</li>";
+import {
+    ref,
+    onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    alert("Notifications cleared.");
+const list = document.getElementById("notificationList");
 
-}
+onAuthStateChanged(auth, (user) => {
 
-// Add Notification
-function addNotification(message) {
+    if (!user) {
 
-    const list = document.getElementById("notificationList");
-
-    if (list.innerHTML.includes("No notifications")) {
-
-        list.innerHTML = "";
+        window.location.href = "login.html";
+        return;
 
     }
 
-    const item = document.createElement("li");
+    loadNotifications(user.uid);
 
-    item.textContent = message;
+});
 
-    list.prepend(item);
+function loadNotifications(uid){
+
+    const notificationsRef = ref(database, "notifications/" + uid);
+
+    onValue(notificationsRef, (snapshot)=>{
+
+        list.innerHTML = "";
+
+        if(!snapshot.exists()){
+
+            list.innerHTML = "<li>No notifications available.</li>";
+
+            return;
+
+        }
+
+        snapshot.forEach((child)=>{
+
+            const data = child.val();
+
+            const li = document.createElement("li");
+
+            li.innerHTML = `
+
+            <strong>${data.title}</strong><br>
+            ${data.message}<br>
+            <small>${new Date(data.time).toLocaleString()}</small>
+
+            `;
+
+            list.prepend(li);
+
+        });
+
+    });
 
 }
-
-// Sample Notifications
-window.onload = function () {
-
-    addNotification("Welcome to SRIMS.");
-    addNotification("You have a new order.");
-    addNotification("Some products are running low.");
-
-};

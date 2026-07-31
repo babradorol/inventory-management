@@ -1,72 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile | SRIMS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | SRIMS</title>
 
-    <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/dashboard.css">
+
 </head>
 <body>
 
 <header>
 
-    <h2>SRIMS</h2>
+<h2>SRIMS</h2>
 
-    <nav>
+<nav>
 
-        <a href="supplier.html">Dashboard</a>
-        <a href="inventory.html">Inventory</a>
-        <a href="orders.html">Orders</a>
-        <a href="notifications.html">Notifications</a>
-        <a href="reports.html">Reports</a>
-        <a href="profile.html">Profile</a>
-        <a href="login.html">Logout</a>
+<a href="supplier.html">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="orders.html">Orders</a>
+<a href="notifications.html">Notifications</a>
+<a href="reports.html">Reports</a>
+<a href="profile.html">Profile</a>
+<a href="login.html">Logout</a>
 
-    </nav>
+</nav>
 
 </header>
 
 <div class="container">
 
-<section>
+<h1>My Profile</h1>
 
-<h2>My Profile</h2>
+<form id="profileForm">
+
+<label>Full Name</label>
 
 <input
 type="text"
-id="name"
-placeholder="Full Name">
+id="fullname"
+required>
+
+<br><br>
+
+<label>Email Address</label>
 
 <input
 type="email"
 id="email"
-placeholder="Email">
+readonly>
+
+<br><br>
+
+<label>Phone Number</label>
 
 <input
-type="tel"
+type="text"
 id="phone"
-placeholder="Phone Number">
+required>
+
+<br><br>
+
+<label>Role</label>
 
 <input
 type="text"
 id="role"
-value="Supplier"
 readonly>
 
-<br>
+<br><br>
 
-<button onclick="updateProfile()">
+<button type="submit">
 
 Update Profile
 
 </button>
 
-</section>
+</form>
 
 </div>
 
-<script src="js/profile.js"></script>
+<script type="module" src="js/profile.js"></script>
 
 </body>
 </html>
